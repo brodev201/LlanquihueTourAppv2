@@ -1,0 +1,7 @@
+Ruta del Kuchen en Frutillar;gastronómico;35000;12
+Paseo Lacustre Lago Llanquihue;lacustre;28000;20
+Cata de Cervezas Artesanales en Puerto Varas;gastronómico;32000;0
+Excursión Volcán Osorno;aventura;45000;8
+Museo Alemán de Frutillar;cultural;15000;15
+Curanto en Calbuco;gastronómico;40000;6
+Saltos del Petrohué y Lago Todos los Santos;aventura;38000;10
