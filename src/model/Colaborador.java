@@ -7,7 +7,7 @@ import util.Validador;
  * Hereda todo de Persona y agrega su rol y sus años de experiencia.
  *
  * @author Benjamín Rodríguez Rodríguez
- * @version 2.0
+ * @version 3.0
  */
 public class Colaborador extends Persona {
     private String rol;

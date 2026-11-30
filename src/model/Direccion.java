@@ -6,7 +6,7 @@ import util.Validador;
  * Representa una dirección física (calle, número, comuna y región).
  *
  * @author Benjamín Rodríguez Rodríguez
- * @version 2.0
+ * @version 3.0
  */
 public class Direccion {
     private String calle;

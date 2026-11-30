@@ -6,7 +6,7 @@ import util.Validador;
  * Representa un tour que ofrece la agencia Llanquihue Tour.
  *
  * @author Benjamín Rodríguez Rodríguez
- * @version 2.0
+ * @version 3.0
  */
 public class Tour {
     private String nombre;

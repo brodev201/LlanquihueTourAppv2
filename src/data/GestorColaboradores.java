@@ -16,7 +16,7 @@ import java.util.List;
  * nombre;apellido;rut;telefono;calle;numero;comuna;region;rol;anosExperiencia
  *
  * @author Benjamín Rodríguez Rodríguez
- * @version 2.0
+ * @version 3.0
  */
 public class GestorColaboradores {
     private List<Colaborador> listaColaboradores;
