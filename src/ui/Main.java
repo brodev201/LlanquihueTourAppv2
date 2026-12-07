@@ -3,44 +3,36 @@ package ui;
 import data.GestorServicios;
 import model.ServicioTuristico;
 
+import java.util.List;
+
 /**
- * Clase principal de la Semana 6: crea los servicios turísticos de prueba
- * y los muestra por consola con su método toString().
+ * Clase principal de la Semana 7: obtiene la lista de servicios turísticos
+ * desde el gestor y la recorre con un solo for-each, llamando a
+ * mostrarInformacion() desde una referencia de tipo ServicioTuristico.
+ * Cada objeto ejecuta la versión de su propia subclase (polimorfismo).
  * La demostración de la Semana 5 (tours y colaboradores) está en MainS5.
  *
  * @author Benjamín Rodríguez Rodríguez
- * @version 3.0
+ * @version 4.0
  */
 public class Main {
     public static void main(String[] args) {
 
         System.out.println("*AGENCIA LLANQUIHUE TOUR*");
-        System.out.println("-JERARQUÍA DE SERVICIOS TURÍSTICOS-");
-
-        // El gestor crea los 6 servicios de prueba (2 de cada subclase)
+        // El gestor carga los 6 servicios de prueba en una sola lista
         GestorServicios gestor = new GestorServicios();
         gestor.crearServiciosDePrueba();
 
-        System.out.println("\nRutas gastronómicas:");
-        System.out.println(gestor.getRuta1());
-        System.out.println(gestor.getRuta2());
+        // El gestor entrega la lista completa de servicios
+        List<ServicioTuristico> servicios = gestor.getServicios();
 
-        System.out.println("\nPaseos lacustres:");
-        System.out.println(gestor.getPaseo1());
-        System.out.println(gestor.getPaseo2());
+        System.out.println("\nTotal de servicios: " + servicios.size() + "\n");
 
-        System.out.println("\nExcursiones culturales:");
-        System.out.println(gestor.getExcursion1());
-        System.out.println(gestor.getExcursion2());
-
-        // Polimorfismo: variables del tipo de la superclase,
-        // pero cada objeto usa el toString() de su propia subclase
-        System.out.println("\nVistos como ServicioTuristico (cada uno usa su propio toString):");
-        ServicioTuristico servicio1 = gestor.getRuta1();
-        ServicioTuristico servicio2 = gestor.getPaseo1();
-        ServicioTuristico servicio3 = gestor.getExcursion1();
-        System.out.println(servicio1);
-        System.out.println(servicio2);
-        System.out.println(servicio3);
+        // Un solo for-each: la variable es del tipo de la superclase,
+        // pero cada objeto ejecuta su propio mostrarInformacion()
+        for (ServicioTuristico servicio : servicios) {
+            servicio.mostrarInformacion();
+            System.out.println();
+        }
     }
 }

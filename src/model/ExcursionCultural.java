@@ -7,7 +7,7 @@ import util.Validador;
  * Hereda nombre y duración de ServicioTuristico y agrega el lugar histórico.
  *
  * @author Benjamín Rodríguez Rodríguez
- * @version 3.0
+ * @version 4.0
  */
 public class ExcursionCultural extends ServicioTuristico {
     private String lugarHistorico;
@@ -27,6 +27,17 @@ public class ExcursionCultural extends ServicioTuristico {
 
     public void setLugarHistorico(String lugarHistorico) {
         this.lugarHistorico = Validador.textoNoVacio(lugarHistorico, "lugarHistorico");
+    }
+
+    /**
+     * Muestra la información de la excursión: tipo de servicio, datos comunes
+     * (reutilizados con super) y el lugar histórico.
+     */
+    @Override
+    public void mostrarInformacion() {
+        System.out.println("Excursión cultural");
+        super.mostrarInformacion();
+        System.out.println("  Lugar histórico: " + lugarHistorico);
     }
 
     @Override

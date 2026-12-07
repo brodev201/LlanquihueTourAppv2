@@ -3,41 +3,59 @@ package data;
 import model.ExcursionCultural;
 import model.PaseoLacustre;
 import model.RutaGastronomica;
+import model.ServicioTuristico;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
- * Crea los servicios turísticos de prueba de la agencia Llanquihue Tour:
- * dos rutas gastronómicas, dos paseos lacustres y dos excursiones culturales.
- * Primero se llama a crearServiciosDePrueba() y luego se obtienen con los getters.
+ * Administra los servicios turísticos de la agencia Llanquihue Tour.
+ * Guarda todos los servicios en una sola colección de tipo ServicioTuristico,
+ * por lo que puede mezclar rutas gastronómicas, paseos lacustres y
+ * excursiones culturales sin necesitar un atributo por cada uno.
  *
  * @author Benjamín Rodríguez Rodríguez
- * @version 3.0
+ * @version 4.0
  */
 public class GestorServicios {
-    private RutaGastronomica ruta1;
-    private RutaGastronomica ruta2;
-    private PaseoLacustre paseo1;
-    private PaseoLacustre paseo2;
-    private ExcursionCultural excursion1;
-    private ExcursionCultural excursion2;
+    private final List<ServicioTuristico> servicios = new ArrayList<>();
 
     /**
-     * Crea 2 objetos de cada subclase y los guarda en los atributos del gestor.
+     * Carga la lista con servicios de prueba creados manualmente:
+     * dos rutas gastronómicas, dos paseos lacustres y dos excursiones culturales.
+     * Si ya había servicios cargados, los reemplaza.
      */
     public void crearServiciosDePrueba() {
-        ruta1 = new RutaGastronomica("Ruta del Kuchen en Frutillar", 4, 3);
-        ruta2 = new RutaGastronomica("Curanto en Calbuco", 3, 2);
+        servicios.clear();
 
-        paseo1 = new PaseoLacustre("Paseo Lacustre Lago Llanquihue", 2, "Lancha");
-        paseo2 = new PaseoLacustre("Travesía Lago Todos los Santos", 3, "Catamarán");
+        servicios.add(new RutaGastronomica("Ruta del Kuchen en Frutillar", 4, 3));
+        servicios.add(new RutaGastronomica("Curanto en Calbuco", 3, 2));
 
-        excursion1 = new ExcursionCultural("Excursión Cultural Frutillar", 3, "Museo Colonial Alemán");
-        excursion2 = new ExcursionCultural("Ruta Patrimonial Puerto Varas", 2, "Iglesia del Sagrado Corazón");
+        servicios.add(new PaseoLacustre("Paseo Lacustre Lago Llanquihue", 2, "Lancha"));
+        servicios.add(new PaseoLacustre("Travesía Lago Todos los Santos", 3, "Catamarán"));
+
+        servicios.add(new ExcursionCultural("Excursión Cultural Frutillar", 3, "Museo Colonial Alemán"));
+        servicios.add(new ExcursionCultural("Ruta Patrimonial Puerto Varas", 2, "Iglesia del Sagrado Corazón"));
     }
 
-    public RutaGastronomica getRuta1() { return ruta1; }
-    public RutaGastronomica getRuta2() { return ruta2; }
-    public PaseoLacustre getPaseo1() { return paseo1; }
-    public PaseoLacustre getPaseo2() { return paseo2; }
-    public ExcursionCultural getExcursion1() { return excursion1; }
-    public ExcursionCultural getExcursion2() { return excursion2; }
+    /**
+     * Agrega un servicio a la lista.
+     * @param servicio servicio a agregar (cualquier subclase de ServicioTuristico)
+     * @throws IllegalArgumentException si el servicio es null
+     */
+    public void agregarServicio(ServicioTuristico servicio) {
+        if (servicio == null) {
+            throw new IllegalArgumentException("El servicio no puede ser null.");
+        }
+        servicios.add(servicio);
+    }
+
+    /**
+     * Devuelve una copia de la lista de servicios, para que desde afuera
+     * no se pueda modificar la lista interna del gestor.
+     * @return copia de la lista de servicios
+     */
+    public List<ServicioTuristico> getServicios() {
+        return new ArrayList<>(servicios);
+    }
 }

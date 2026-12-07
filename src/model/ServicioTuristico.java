@@ -9,7 +9,7 @@ import util.Validador;
  * heredan estos datos y agregan los suyos.
  *
  * @author Benjamín Rodríguez Rodríguez
- * @version 3.0
+ * @version 4.0
  */
 public class ServicioTuristico {
     private String nombre;
@@ -34,6 +34,15 @@ public class ServicioTuristico {
 
     public void setDuracionHoras(int duracionHoras) {
         this.duracionHoras = Validador.enteroPositivo(duracionHoras, "duracionHoras");
+    }
+
+    /**
+     * Muestra por consola la información común a todo servicio turístico.
+     * Las subclases la sobrescriben (@Override) para agregar sus datos propios.
+     */
+    public void mostrarInformacion() {
+        System.out.println("  Nombre: " + nombre);
+        System.out.println("  Duración: " + duracionHoras + " h");
     }
 
     @Override
