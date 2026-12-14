@@ -12,7 +12,7 @@ import util.Validador;
  * @author Benjamín Rodríguez Rodríguez
  * @version 5.0
  */
-public abstract class ServicioTuristico {
+public abstract class ServicioTuristico implements Registrable {
     private String nombre;
     private int duracionHoras;
 

@@ -7,7 +7,7 @@ import util.Validador;
  * Hereda nombre y duración de ServicioTuristico y agrega el tipo de embarcación.
  *
  * @author Benjamín Rodríguez Rodríguez
- * @version 4.0
+ * @version 5.0
  */
 public class PaseoLacustre extends ServicioTuristico {
     private String tipoEmbarcacion;
@@ -38,6 +38,16 @@ public class PaseoLacustre extends ServicioTuristico {
         System.out.println("Paseo lacustre");
         super.mostrarInformacion();
         System.out.println("  Embarcación: " + tipoEmbarcacion);
+    }
+
+    /**
+     * Resumen del paseo: tipo de servicio, nombre, duración y embarcación.
+     * @return texto con el resumen del paseo lacustre
+     */
+    @Override
+    public String mostrarResumen() {
+        return "Paseo lacustre: " + getNombre() + " | " + getDuracionHoras()
+                + " h | Embarcación: " + tipoEmbarcacion;
     }
 
     @Override

@@ -7,7 +7,7 @@ import util.Validador;
  * Hereda nombre y duración de ServicioTuristico y agrega el número de paradas.
  *
  * @author Benjamín Rodríguez Rodríguez
- * @version 4.0
+ * @version 5.0
  */
 public class RutaGastronomica extends ServicioTuristico {
     private int numeroDeParadas;
@@ -38,6 +38,16 @@ public class RutaGastronomica extends ServicioTuristico {
         System.out.println("Ruta gastronómica");
         super.mostrarInformacion();
         System.out.println("  Paradas: " + numeroDeParadas);
+    }
+
+    /**
+     * Resumen de la ruta: tipo de servicio, nombre, duración y paradas.
+     * @return texto con el resumen de la ruta gastronómica
+     */
+    @Override
+    public String mostrarResumen() {
+        return "Ruta gastronómica: " + getNombre() + " | " + getDuracionHoras()
+                + " h | " + numeroDeParadas + " paradas";
     }
 
     @Override
