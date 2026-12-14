@@ -33,5 +33,7 @@ public class Main {
             servicio.mostrarInformacion();
             System.out.println();
         }
+        // Abre la interfaz gráfica
+        javax.swing.SwingUtilities.invokeLater(() -> new VentanaPrincipal().setVisible(true));
     }
 }
