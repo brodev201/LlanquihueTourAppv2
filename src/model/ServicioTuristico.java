@@ -3,20 +3,22 @@ package model;
 import util.Validador;
 
 /**
- * Superclase de los servicios turísticos de la agencia Llanquihue Tour.
+ * Superclase abstracta de los servicios turísticos de la agencia Llanquihue Tour.
  * Guarda los datos que comparten todos los servicios: nombre y duración.
- * Las subclases (RutaGastronomica, PaseoLacustre y ExcursionCultural)
- * heredan estos datos y agregan los suyos.
+ * Al ser abstracta no se puede instanciar directamente: solo existen servicios
+ * concretos (RutaGastronomica, PaseoLacustre y ExcursionCultural), que heredan
+ * estos datos y agregan los suyos.
  *
  * @author Benjamín Rodríguez Rodríguez
- * @version 4.0
+ * @version 5.0
  */
-public class ServicioTuristico {
+public abstract class ServicioTuristico {
     private String nombre;
     private int duracionHoras;
 
     /**
      * Crea un servicio turístico validando cada dato.
+     * Solo lo invocan las subclases mediante super(...).
      * @param nombre nombre del servicio
      * @param duracionHoras duración en horas (mayor que 0)
      */
