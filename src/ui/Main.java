@@ -34,13 +34,5 @@ public class Main {
             servicio.mostrarInformacion();
             System.out.println();
         }
-        // PRUEBA TEMPORAL PASO 8 (se borra después)
-        model.Registrable vehiculo = new model.Vehiculo("Van Mercedes Sprinter", "ABCD-12", 15);
-        System.out.println(vehiculo.mostrarResumen());
-        try {
-            new model.Vehiculo("Van", "ABCD-12", 0);
-        } catch (IllegalArgumentException e) {
-            System.out.println("Error esperado: " + e.getMessage());
-        }
     }
 }
