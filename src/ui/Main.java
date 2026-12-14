@@ -1,39 +1,22 @@
 package ui;
 
-import data.GestorServicios;
-import model.ServicioTuristico;
-import java.util.List;
+import javax.swing.SwingUtilities;
 
 /**
- * Clase principal de la Semana 7: obtiene la lista de servicios turísticos
- * desde el gestor y la recorre con un solo for-each, llamando a
- * mostrarInformacion() desde una referencia de tipo ServicioTuristico.
- * Cada objeto ejecuta la versión de su propia subclase (polimorfismo).
- * La demostración de la Semana 5 (tours y colaboradores) está en MainS5.
+ * Clase principal de la Semana 8: punto de entrada del sistema.
+ * Abre la interfaz gráfica (VentanaPrincipal), desde donde se ingresan
+ * guías turísticos, vehículos y colaboradores externos, y se muestra el
+ * resumen de las entidades registradas.
  *
  * @author Benjamín Rodríguez Rodríguez
- * @version 4.0
+ * @version 5.0
  */
 public class Main {
     public static void main(String[] args) {
-
         System.out.println("*AGENCIA LLANQUIHUE TOUR*");
-        // El gestor carga los 6 servicios de prueba en una sola lista
-        GestorServicios gestor = new GestorServicios();
-        gestor.crearServiciosDePrueba();
+        System.out.println("Abriendo la interfaz gráfica...");
 
-        // El gestor entrega la lista completa de servicios
-        List<ServicioTuristico> servicios = gestor.getServicios();
-
-        System.out.println("\nTotal de servicios: " + servicios.size() + "\n");
-
-        // Un solo for-each: la variable es del tipo de la superclase,
-        // pero cada objeto ejecuta su propio mostrarInformacion()
-        for (ServicioTuristico servicio : servicios) {
-            servicio.mostrarInformacion();
-            System.out.println();
-        }
-        // Abre la interfaz gráfica
-        javax.swing.SwingUtilities.invokeLater(() -> new VentanaPrincipal().setVisible(true));
+        // Swing recomienda crear y mostrar la ventana desde su propio hilo
+        SwingUtilities.invokeLater(() -> new VentanaPrincipal().setVisible(true));
     }
 }
