@@ -1,7 +1,9 @@
 package ui;
 
 import data.GestorEntidades;
+import model.ColaboradorExterno;
 import model.GuiaTuristico;
+import model.Vehiculo;
 
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
@@ -19,8 +21,9 @@ import java.awt.GridLayout;
 
 /**
  * Ventana principal de la agencia Llanquihue Tour (interfaz gráfica básica).
- * Permite ingresar entidades mediante formularios y mostrar por pantalla el
- * resumen de las entidades registradas, usando el método mostrarResumen()
+ * Permite ingresar tres tipos de entidades (guía turístico, vehículo y
+ * colaborador externo) mediante formularios y mostrar por pantalla el resumen
+ * de las entidades registradas, usando el método mostrarResumen()
  * implementado desde la interfaz Registrable.
  * Los datos no se guardan en archivos: viven solo mientras la ventana está abierta.
  *
@@ -36,6 +39,16 @@ public class VentanaPrincipal extends JFrame {
     private final JTextField txtGuiaRut = new JTextField();
     private final JTextField txtGuiaIdiomas = new JTextField();
 
+    // Campos del formulario de vehículo
+    private final JTextField txtVehiculoNombre = new JTextField();
+    private final JTextField txtVehiculoPatente = new JTextField();
+    private final JTextField txtVehiculoCapacidad = new JTextField();
+
+    // Campos del formulario de colaborador externo
+    private final JTextField txtColaboradorNombre = new JTextField();
+    private final JTextField txtColaboradorRut = new JTextField();
+    private final JTextField txtColaboradorEmpresa = new JTextField();
+
     /**
      * Arma la ventana: pestañas de ingreso arriba, resultados al centro
      * y botones de acción abajo.
@@ -49,6 +62,8 @@ public class VentanaPrincipal extends JFrame {
 
         JTabbedPane pestanas = new JTabbedPane();
         pestanas.addTab("Guía turístico", crearPanelGuia());
+        pestanas.addTab("Vehículo", crearPanelVehiculo());
+        pestanas.addTab("Colaborador externo", crearPanelColaborador());
         add(pestanas, BorderLayout.NORTH);
 
         areaResultados.setEditable(false);
@@ -72,6 +87,44 @@ public class VentanaPrincipal extends JFrame {
 
         JButton btnAgregar = new JButton("Agregar guía");
         btnAgregar.addActionListener(e -> agregarGuia());
+        panel.add(new JLabel(""));
+        panel.add(btnAgregar);
+        return panel;
+    }
+
+    /** Crea el formulario de ingreso de un vehículo. */
+    private JPanel crearPanelVehiculo() {
+        JPanel panel = new JPanel(new GridLayout(4, 2, 8, 8));
+        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        panel.add(new JLabel("Descripción:"));
+        panel.add(txtVehiculoNombre);
+        panel.add(new JLabel("Patente:"));
+        panel.add(txtVehiculoPatente);
+        panel.add(new JLabel("Capacidad (pasajeros):"));
+        panel.add(txtVehiculoCapacidad);
+
+        JButton btnAgregar = new JButton("Agregar vehículo");
+        btnAgregar.addActionListener(e -> agregarVehiculo());
+        panel.add(new JLabel(""));
+        panel.add(btnAgregar);
+        return panel;
+    }
+
+    /** Crea el formulario de ingreso de un colaborador externo. */
+    private JPanel crearPanelColaborador() {
+        JPanel panel = new JPanel(new GridLayout(4, 2, 8, 8));
+        panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        panel.add(new JLabel("Nombre:"));
+        panel.add(txtColaboradorNombre);
+        panel.add(new JLabel("RUT:"));
+        panel.add(txtColaboradorRut);
+        panel.add(new JLabel("Empresa:"));
+        panel.add(txtColaboradorEmpresa);
+
+        JButton btnAgregar = new JButton("Agregar colaborador");
+        btnAgregar.addActionListener(e -> agregarColaborador());
         panel.add(new JLabel(""));
         panel.add(btnAgregar);
         return panel;
@@ -115,8 +168,60 @@ public class VentanaPrincipal extends JFrame {
             txtGuiaIdiomas.setText("");
             JOptionPane.showMessageDialog(this, "Guía agregado:\n" + guia.mostrarResumen());
         } catch (IllegalArgumentException ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage(), "Datos inválidos", JOptionPane.ERROR_MESSAGE);
+            mostrarError(ex.getMessage());
         }
+    }
+
+    /**
+     * Crea un vehículo con los datos del formulario y lo agrega al gestor.
+     * La capacidad se convierte de texto a número; si no es un entero válido
+     * se avisa al usuario (NumberFormatException se atrapa antes que
+     * IllegalArgumentException, porque es su subclase).
+     */
+    private void agregarVehiculo() {
+        try {
+            int capacidad = Integer.parseInt(txtVehiculoCapacidad.getText().trim());
+            Vehiculo vehiculo = new Vehiculo(
+                    txtVehiculoNombre.getText().trim(),
+                    txtVehiculoPatente.getText().trim(),
+                    capacidad);
+            gestor.agregarEntidad(vehiculo);
+
+            txtVehiculoNombre.setText("");
+            txtVehiculoPatente.setText("");
+            txtVehiculoCapacidad.setText("");
+            JOptionPane.showMessageDialog(this, "Vehículo agregado:\n" + vehiculo.mostrarResumen());
+        } catch (NumberFormatException ex) {
+            mostrarError("La capacidad debe ser un número entero.");
+        } catch (IllegalArgumentException ex) {
+            mostrarError(ex.getMessage());
+        }
+    }
+
+    /**
+     * Crea un colaborador externo con los datos del formulario y lo agrega al gestor.
+     * Si algún dato es inválido, muestra el mensaje de error del Validador.
+     */
+    private void agregarColaborador() {
+        try {
+            ColaboradorExterno colaborador = new ColaboradorExterno(
+                    txtColaboradorNombre.getText().trim(),
+                    txtColaboradorRut.getText().trim(),
+                    txtColaboradorEmpresa.getText().trim());
+            gestor.agregarEntidad(colaborador);
+
+            txtColaboradorNombre.setText("");
+            txtColaboradorRut.setText("");
+            txtColaboradorEmpresa.setText("");
+            JOptionPane.showMessageDialog(this, "Colaborador agregado:\n" + colaborador.mostrarResumen());
+        } catch (IllegalArgumentException ex) {
+            mostrarError(ex.getMessage());
+        }
+    }
+
+    /** Muestra un cuadro de mensaje de error con el texto recibido. */
+    private void mostrarError(String mensaje) {
+        JOptionPane.showMessageDialog(this, mensaje, "Datos inválidos", JOptionPane.ERROR_MESSAGE);
     }
 
     /** Muestra en el área de resultados el resumen de todas las entidades. */
