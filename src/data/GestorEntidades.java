@@ -1,9 +1,11 @@
 package data;
 
+import exception.RegistroDuplicadoException;
 import model.ColaboradorExterno;
 import model.ExcursionCultural;
 import model.GuiaTuristico;
 import model.PaseoLacustre;
+import model.RecursoAgencia;
 import model.Registrable;
 import model.RutaGastronomica;
 import model.ServicioTuristico;
@@ -20,7 +22,7 @@ import java.util.List;
  * diferenciada según el tipo real de cada objeto.
  *
  * @author Benjamín Rodríguez Rodríguez
- * @version 5.0
+ * @version 6.0
  */
 public class GestorEntidades {
     private final List<Registrable> entidades = new ArrayList<>();
@@ -46,12 +48,29 @@ public class GestorEntidades {
 
     /**
      * Agrega una entidad a la colección.
+     * Si la entidad es un recurso (guía, vehículo o colaborador externo) y su
+     * identificador ya existe en la colección, no se agrega.
      * @param entidad cualquier objeto que implemente Registrable
      * @throws IllegalArgumentException si la entidad es null
+     * @throws RegistroDuplicadoException si ya existe un recurso con el mismo identificador
      */
     public void agregarEntidad(Registrable entidad) {
         if (entidad == null) {
             throw new IllegalArgumentException("La entidad no puede ser null.");
+        }
+
+        // Solo los recursos tienen identificador; los servicios no se comparan
+        if (entidad instanceof RecursoAgencia) {
+            RecursoAgencia nuevo = (RecursoAgencia) entidad;
+            for (Registrable existente : entidades) {
+                if (existente instanceof RecursoAgencia) {
+                    RecursoAgencia recurso = (RecursoAgencia) existente;
+                    if (recurso.getIdentificador().equalsIgnoreCase(nuevo.getIdentificador())) {
+                        throw new RegistroDuplicadoException("Ya existe un registro con el identificador '"
+                                + recurso.getIdentificador() + "' (" + recurso.getNombre() + ").");
+                    }
+                }
+            }
         }
         entidades.add(entidad);
     }
