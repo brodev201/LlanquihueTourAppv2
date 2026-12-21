@@ -1,0 +1,12 @@
+RUTA;Ruta del Kuchen en Frutillar;4;3
+GUIA;Dick Grayson;11111111-1;Español, Inglés
+VEHICULO;Van Mercedes Sprinter;ABCD-12;15
+PASEO;Paseo Lacustre Lago Llanquihue;2;Lancha
+COLABORADOR;Lucius Fox;22222222-2;Transportes Lago Sur
+EXCURSION;Excursión Cultural Frutillar;3;Museo Colonial Alemán
+GUIA;Barbara Gordon;33333333-3;Español, Francés
+VEHICULO;Minibús Hyundai County;EFGH-34;25
+COLABORADOR;Alfred Pennyworth;44444444-4;Catering Patagonia
+GUIA;Tim Drake;99999999;Español
+VEHICULO;Bus Volvo;IJKL-56;abc
+GUIA;Jason Todd;11111111-1;Inglés
