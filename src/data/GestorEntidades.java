@@ -11,6 +11,11 @@ import model.RutaGastronomica;
 import model.ServicioTuristico;
 import model.Vehiculo;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -81,6 +86,53 @@ public class GestorEntidades {
      */
     public List<Registrable> getEntidades() {
         return new ArrayList<>(entidades);
+    }
+
+    /**
+     * Carga las entidades desde un archivo de texto, reemplazando las actuales.
+     * Equivale a cargarDesdeArchivo(ruta, true).
+     * @param ruta ruta del archivo (ej: resources/entidades.txt)
+     * @return lista de mensajes con las líneas que se ignoraron y por qué
+     * @throws IOException si el archivo no se puede leer
+     */
+    public List<String> cargarDesdeArchivo(String ruta) throws IOException {
+        return cargarDesdeArchivo(ruta, true);
+    }
+
+    /**
+     * Carga las entidades desde un archivo de texto, una por línea.
+     * Cada línea válida se agrega con agregarEntidad(), que rechaza duplicados.
+     * Las líneas inválidas no detienen la carga: se anotan y se continúa.
+     * @param ruta ruta del archivo (ej: resources/entidades.txt)
+     * @param reemplazar true para borrar antes las entidades actuales, false para agregar a las existentes
+     * @return lista de mensajes con las líneas que se ignoraron y por qué
+     * @throws IOException si el archivo no se puede leer
+     */
+    public List<String> cargarDesdeArchivo(String ruta, boolean reemplazar) throws IOException {
+        List<String> errores = new ArrayList<>();
+
+        try (BufferedReader lector = new BufferedReader(new FileReader(ruta, StandardCharsets.UTF_8))) {
+            // Solo se borra una vez que el archivo se abrió correctamente
+            if (reemplazar) {
+                entidades.clear();
+            }
+
+            String linea;
+            int numeroLinea = 0;
+            while ((linea = lector.readLine()) != null) {
+                numeroLinea++;
+                if (linea.trim().isEmpty()) {
+                    continue;
+                }
+                try {
+                    agregarEntidad(LectorEntidades.crearEntidad(linea));
+                } catch (IllegalArgumentException ex) {
+                    // Atrapa DatoInvalidoException y RegistroDuplicadoException
+                    errores.add("Línea " + numeroLinea + " ignorada: " + ex.getMessage());
+                }
+            }
+        }
+        return errores;
     }
 
     /**
