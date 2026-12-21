@@ -1,6 +1,6 @@
 package ui;
 
-import javax.swing.SwingUtilities;
+import javax.swing.*;
 
 /**
  * Clase principal de la Semana 8: punto de entrada del sistema.

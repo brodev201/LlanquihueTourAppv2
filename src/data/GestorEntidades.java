@@ -1,12 +1,7 @@
 package data;
 
 import exception.RegistroDuplicadoException;
-import model.ColaboradorExterno;
-import model.GuiaTuristico;
-import model.RecursoAgencia;
-import model.Registrable;
-import model.ServicioTuristico;
-import model.Vehiculo;
+import model.*;
 
 import java.io.BufferedReader;
 import java.io.FileReader;

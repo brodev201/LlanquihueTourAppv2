@@ -1,30 +1,12 @@
 package ui;
 
 import data.GestorEntidades;
-import model.ColaboradorExterno;
-import model.GuiaTuristico;
-import model.Vehiculo;
+import model.*;
 
+import javax.swing.*;
+import java.awt.*;
 import java.io.IOException;
 import java.util.List;
-
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTabbedPane;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
-import java.awt.BorderLayout;
-import java.awt.Font;
-import java.awt.GridLayout;
-
-import model.RecursoAgencia;
-import model.Registrable;
-import javax.swing.JComboBox;
 
 /**
  * Ventana principal de la agencia Llanquihue Tour (interfaz gráfica básica).

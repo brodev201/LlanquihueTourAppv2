@@ -1,13 +1,7 @@
 package data;
 
 import exception.DatoInvalidoException;
-import model.ColaboradorExterno;
-import model.ExcursionCultural;
-import model.GuiaTuristico;
-import model.PaseoLacustre;
-import model.Registrable;
-import model.RutaGastronomica;
-import model.Vehiculo;
+import model.*;
 
 /**
  * Clase utilitaria que convierte una línea de texto del archivo de entidades
