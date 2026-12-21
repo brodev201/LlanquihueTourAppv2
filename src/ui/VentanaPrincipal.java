@@ -139,6 +139,15 @@ public class VentanaPrincipal extends JFrame {
         JButton btnEstadisticas = new JButton("Estadísticas");
 
         btnPrueba.addActionListener(e -> {
+            // Si ya hay registros, se avisa antes de reemplazarlos
+            if (!gestor.getEntidades().isEmpty()) {
+                int respuesta = JOptionPane.showConfirmDialog(this,
+                        "Se reemplazarán los registros actuales. ¿Continuar?",
+                        "Confirmar", JOptionPane.YES_NO_OPTION);
+                if (respuesta != JOptionPane.YES_OPTION) {
+                    return;
+                }
+            }
             gestor.cargarEntidadesDePrueba();
             mostrarResumen();
         });
