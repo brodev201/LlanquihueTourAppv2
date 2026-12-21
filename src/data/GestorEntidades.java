@@ -12,21 +12,27 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-
 import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Administra las entidades gestionables de la agencia Llanquihue Tour.
  * Guarda en una sola colección genérica objetos de distintas clases que
- * implementan Registrable (servicios, guías, vehículos y colaboradores externos),
- * los recorre con un bucle for-each y usa instanceof para aplicar lógica
- * diferenciada según el tipo real de cada objeto.
+ * implementan Registrable (servicios, guías, vehículos y colaboradores externos).
+ * Permite cargarlas desde un archivo de texto, agregarlas validando duplicados,
+ * buscarlas por identificador, filtrarlas por tipo y usar instanceof para aplicar
+ * lógica diferenciada según el tipo real de cada objeto.
  *
  * @author Benjamín Rodríguez Rodríguez
  * @version 6.0
  */
 public class GestorEntidades {
+    public static final String TIPO_TODOS = "Todos";
+    public static final String TIPO_SERVICIOS = "Servicios turísticos";
+    public static final String TIPO_GUIAS = "Guías turísticos";
+    public static final String TIPO_VEHICULOS = "Vehículos";
+    public static final String TIPO_COLABORADORES = "Colaboradores externos";
+
     private final List<Registrable> entidades = new ArrayList<>();
 
     /**
@@ -45,14 +51,10 @@ public class GestorEntidades {
         // Solo los recursos tienen identificador; los servicios no se comparan
         if (entidad instanceof RecursoAgencia) {
             RecursoAgencia nuevo = (RecursoAgencia) entidad;
-            for (Registrable existente : entidades) {
-                if (existente instanceof RecursoAgencia) {
-                    RecursoAgencia recurso = (RecursoAgencia) existente;
-                    if (recurso.getIdentificador().equalsIgnoreCase(nuevo.getIdentificador())) {
-                        throw new RegistroDuplicadoException("Ya existe un registro con el identificador '"
-                                + recurso.getIdentificador() + "' (" + recurso.getNombre() + ").");
-                    }
-                }
+            RecursoAgencia existente = buscarPorIdentificador(nuevo.getIdentificador());
+            if (existente != null) {
+                throw new RegistroDuplicadoException("Ya existe un registro con el identificador '"
+                        + existente.getIdentificador() + "' (" + existente.getNombre() + ").");
             }
         }
         entidades.add(entidad);
@@ -114,15 +116,64 @@ public class GestorEntidades {
     }
 
     /**
-     * Recorre la colección con for-each y arma un listado numerado con el
-     * resumen de cada entidad. Es polimorfismo: cada objeto ejecuta su propio
-     * mostrarResumen() sin que el gestor sepa de qué clase es.
+     * Busca un recurso (guía, vehículo o colaborador externo) por su identificador
+     * (RUT o patente), sin distinguir mayúsculas de minúsculas.
+     * @param identificador RUT o patente a buscar
+     * @return el recurso encontrado, o null si no existe
+     */
+    public RecursoAgencia buscarPorIdentificador(String identificador) {
+        if (identificador == null) {
+            return null;
+        }
+        for (Registrable entidad : entidades) {
+            if (entidad instanceof RecursoAgencia) {
+                RecursoAgencia recurso = (RecursoAgencia) entidad;
+                if (recurso.getIdentificador().equalsIgnoreCase(identificador.trim())) {
+                    return recurso;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Filtra las entidades según su tipo real, usando instanceof.
+     * @param tipo una de las constantes TIPO_* de esta clase
+     * @return nueva lista con las entidades de ese tipo (todas si el tipo es TIPO_TODOS)
+     */
+    public List<Registrable> filtrarPorTipo(String tipo) {
+        List<Registrable> resultado = new ArrayList<>();
+        for (Registrable entidad : entidades) {
+            if (tipo.equals(TIPO_TODOS)
+                    || (tipo.equals(TIPO_SERVICIOS) && entidad instanceof ServicioTuristico)
+                    || (tipo.equals(TIPO_GUIAS) && entidad instanceof GuiaTuristico)
+                    || (tipo.equals(TIPO_VEHICULOS) && entidad instanceof Vehiculo)
+                    || (tipo.equals(TIPO_COLABORADORES) && entidad instanceof ColaboradorExterno)) {
+                resultado.add(entidad);
+            }
+        }
+        return resultado;
+    }
+
+    /**
+     * Arma un listado numerado con el resumen de todas las entidades registradas.
      * @return texto con un resumen por línea
      */
     public String generarListadoResumenes() {
+        return generarListadoResumenes(entidades);
+    }
+
+    /**
+     * Recorre una lista con for-each y arma un listado numerado con el resumen
+     * de cada entidad. Es polimorfismo: cada objeto ejecuta su propio
+     * mostrarResumen() sin que el gestor sepa de qué clase es.
+     * @param lista entidades a mostrar (por ejemplo, el resultado de un filtro)
+     * @return texto con un resumen por línea
+     */
+    public String generarListadoResumenes(List<Registrable> lista) {
         StringBuilder listado = new StringBuilder();
         int numero = 1;
-        for (Registrable entidad : entidades) {
+        for (Registrable entidad : lista) {
             listado.append(numero).append(". ").append(entidad.mostrarResumen()).append("\n");
             numero++;
         }
@@ -131,9 +182,9 @@ public class GestorEntidades {
 
     /**
      * Recorre la colección y usa instanceof para identificar el tipo real de
-     * cada objeto y aplicar una lógica distinta: suma horas de servicios,
-     * junta idiomas de guías, suma la capacidad de vehículos y junta las
-     * empresas de los colaboradores externos.
+     * cada objeto y aplicar una lógica distinta: suma las horas de los servicios,
+     * junta los idiomas de los guías, suma la capacidad de los vehículos y junta
+     * las empresas de los colaboradores externos.
      * @return texto con las estadísticas por tipo de entidad
      */
     public String generarEstadisticas() {
