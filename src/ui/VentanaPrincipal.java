@@ -5,6 +5,9 @@ import model.ColaboradorExterno;
 import model.GuiaTuristico;
 import model.Vehiculo;
 
+import java.io.IOException;
+import java.util.List;
+
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -31,6 +34,7 @@ import java.awt.GridLayout;
  * @version 6.0
  */
 public class VentanaPrincipal extends JFrame {
+    private static final String RUTA_ARCHIVO = "resources/entidades.txt";
     private final GestorEntidades gestor = new GestorEntidades();
     private final JTextArea areaResultados = new JTextArea();
 
@@ -134,27 +138,15 @@ public class VentanaPrincipal extends JFrame {
     private JPanel crearPanelBotones() {
         JPanel panel = new JPanel();
 
-        JButton btnPrueba = new JButton("Cargar datos de prueba");
+        JButton btnCargar = new JButton("Cargar desde archivo");
         JButton btnResumen = new JButton("Mostrar resumen");
         JButton btnEstadisticas = new JButton("Estadísticas");
 
-        btnPrueba.addActionListener(e -> {
-            // Si ya hay registros, se avisa antes de reemplazarlos
-            if (!gestor.getEntidades().isEmpty()) {
-                int respuesta = JOptionPane.showConfirmDialog(this,
-                        "Se reemplazarán los registros actuales. ¿Continuar?",
-                        "Confirmar", JOptionPane.YES_NO_OPTION);
-                if (respuesta != JOptionPane.YES_OPTION) {
-                    return;
-                }
-            }
-            gestor.cargarEntidadesDePrueba();
-            mostrarResumen();
-        });
+        btnCargar.addActionListener(e -> cargarDesdeArchivo());
         btnResumen.addActionListener(e -> mostrarResumen());
         btnEstadisticas.addActionListener(e -> areaResultados.setText(gestor.generarEstadisticas()));
 
-        panel.add(btnPrueba);
+        panel.add(btnCargar);
         panel.add(btnResumen);
         panel.add(btnEstadisticas);
         return panel;
@@ -225,6 +217,39 @@ public class VentanaPrincipal extends JFrame {
             JOptionPane.showMessageDialog(this, "Colaborador agregado:\n" + colaborador.mostrarResumen());
         } catch (IllegalArgumentException ex) {
             mostrarError(ex.getMessage());
+        }
+    }
+
+    /**
+     * Carga las entidades desde el archivo de texto. Si ya hay registros, pide
+     * confirmación antes de reemplazarlos. Al terminar informa cuántas entidades
+     * se cargaron y cuáles líneas del archivo se ignoraron.
+     */
+    private void cargarDesdeArchivo() {
+        if (!gestor.getEntidades().isEmpty()) {
+            int respuesta = JOptionPane.showConfirmDialog(this,
+                    "Se reemplazarán los registros actuales. ¿Continuar?",
+                    "Confirmar", JOptionPane.YES_NO_OPTION);
+            if (respuesta != JOptionPane.YES_OPTION) {
+                return;
+            }
+        }
+
+        try {
+            List<String> errores = gestor.cargarDesdeArchivo(RUTA_ARCHIVO);
+            mostrarResumen();
+
+            String mensaje = "Se cargaron " + gestor.getEntidades().size() + " entidades.";
+            if (errores.isEmpty()) {
+                JOptionPane.showMessageDialog(this, mensaje);
+            } else {
+                JOptionPane.showMessageDialog(this,
+                        mensaje + "\nLíneas ignoradas:\n" + String.join("\n", errores),
+                        "Carga con observaciones", JOptionPane.WARNING_MESSAGE);
+            }
+        } catch (IOException ex) {
+            mostrarError("No se pudo leer el archivo " + RUTA_ARCHIVO + ".\n"
+                    + "Verifica que exista y que el programa se ejecute desde la carpeta raíz del proyecto.");
         }
     }
 
