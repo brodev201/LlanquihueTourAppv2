@@ -28,7 +28,7 @@ import java.awt.GridLayout;
  * Los datos no se guardan en archivos: viven solo mientras la ventana está abierta.
  *
  * @author Benjamín Rodríguez Rodríguez
- * @version 5.0
+ * @version 6.0
  */
 public class VentanaPrincipal extends JFrame {
     private final GestorEntidades gestor = new GestorEntidades();

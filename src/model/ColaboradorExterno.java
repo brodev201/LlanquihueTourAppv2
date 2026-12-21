@@ -9,7 +9,7 @@ import util.Validador;
  * a la que pertenece.
  *
  * @author Benjamín Rodríguez Rodríguez
- * @version 5.0
+ * @version 6.0
  */
 public class ColaboradorExterno extends RecursoAgencia {
     private String empresa;
@@ -29,6 +29,16 @@ public class ColaboradorExterno extends RecursoAgencia {
 
     public void setEmpresa(String empresa) {
         this.empresa = Validador.textoNoVacio(empresa, "empresa");
+    }
+
+    /**
+     * Valida que el identificador del colaborador sea un RUT con formato correcto.
+     * Sobrescribe el método de RecursoAgencia, que solo comprueba que no esté vacío.
+     * @param rut RUT del colaborador (formato 12345678-9)
+     */
+    @Override
+    public void setIdentificador(String rut) {
+        super.setIdentificador(Validador.rutValido(rut));
     }
 
     /**

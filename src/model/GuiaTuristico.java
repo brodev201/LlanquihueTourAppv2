@@ -8,7 +8,7 @@ import util.Validador;
  * en los que atiende.
  *
  * @author Benjamín Rodríguez Rodríguez
- * @version 5.0
+ * @version 6.0
  */
 public class GuiaTuristico extends RecursoAgencia {
     private String idiomas;
@@ -28,6 +28,16 @@ public class GuiaTuristico extends RecursoAgencia {
 
     public void setIdiomas(String idiomas) {
         this.idiomas = Validador.textoNoVacio(idiomas, "idiomas");
+    }
+
+    /**
+     * Valida que el identificador del guía sea un RUT con formato correcto.
+     * Sobrescribe el método de RecursoAgencia, que solo comprueba que no esté vacío.
+     * @param rut RUT del guía (formato 12345678-9)
+     */
+    @Override
+    public void setIdentificador(String rut) {
+        super.setIdentificador(Validador.rutValido(rut));
     }
 
     /**
