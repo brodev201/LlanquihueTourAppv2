@@ -22,6 +22,10 @@ import java.awt.BorderLayout;
 import java.awt.Font;
 import java.awt.GridLayout;
 
+import model.RecursoAgencia;
+import model.Registrable;
+import javax.swing.JComboBox;
+
 /**
  * Ventana principal de la agencia Llanquihue Tour (interfaz gráfica básica).
  * Permite ingresar tres tipos de entidades (guía turístico, vehículo y
@@ -37,6 +41,15 @@ public class VentanaPrincipal extends JFrame {
     private static final String RUTA_ARCHIVO = "resources/entidades.txt";
     private final GestorEntidades gestor = new GestorEntidades();
     private final JTextArea areaResultados = new JTextArea();
+
+    // Controles de búsqueda y filtro
+    private final JTextField txtBusqueda = new JTextField(14);
+    private final JComboBox<String> cmbTipo = new JComboBox<>(new String[] {
+            GestorEntidades.TIPO_TODOS,
+            GestorEntidades.TIPO_SERVICIOS,
+            GestorEntidades.TIPO_GUIAS,
+            GestorEntidades.TIPO_VEHICULOS,
+            GestorEntidades.TIPO_COLABORADORES});
 
     // Campos del formulario de guía turístico
     private final JTextField txtGuiaNombre = new JTextField();
@@ -60,7 +73,7 @@ public class VentanaPrincipal extends JFrame {
     public VentanaPrincipal() {
         super("Llanquihue Tour - Gestión de entidades");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(720, 520);
+        setSize(820, 560);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
 
@@ -74,7 +87,7 @@ public class VentanaPrincipal extends JFrame {
         areaResultados.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 13));
         add(new JScrollPane(areaResultados), BorderLayout.CENTER);
 
-        add(crearPanelBotones(), BorderLayout.SOUTH);
+        add(crearPanelInferior(), BorderLayout.SOUTH);
     }
 
     /** Crea el formulario de ingreso de un guía turístico. */
@@ -131,6 +144,33 @@ public class VentanaPrincipal extends JFrame {
         btnAgregar.addActionListener(e -> agregarColaborador());
         panel.add(new JLabel(""));
         panel.add(btnAgregar);
+        return panel;
+    }
+
+    /** Agrupa, en la parte inferior, la fila de búsqueda y filtro y la fila de botones. */
+    private JPanel crearPanelInferior() {
+        JPanel panel = new JPanel(new GridLayout(2, 1));
+        panel.add(crearPanelBusqueda());
+        panel.add(crearPanelBotones());
+        return panel;
+    }
+
+    /** Crea la fila con el buscador por identificador y el filtro por tipo. */
+    private JPanel crearPanelBusqueda() {
+        JPanel panel = new JPanel();
+
+        JButton btnBuscar = new JButton("Buscar por RUT o patente");
+        btnBuscar.addActionListener(e -> buscar());
+
+        JButton btnFiltrar = new JButton("Filtrar");
+        btnFiltrar.addActionListener(e -> filtrar());
+
+        panel.add(new JLabel("Identificador:"));
+        panel.add(txtBusqueda);
+        panel.add(btnBuscar);
+        panel.add(new JLabel("Tipo:"));
+        panel.add(cmbTipo);
+        panel.add(btnFiltrar);
         return panel;
     }
 
@@ -250,6 +290,36 @@ public class VentanaPrincipal extends JFrame {
         } catch (IOException ex) {
             mostrarError("No se pudo leer el archivo " + RUTA_ARCHIVO + ".\n"
                     + "Verifica que exista y que el programa se ejecute desde la carpeta raíz del proyecto.");
+        }
+    }
+
+    /**
+     * Busca un recurso por su RUT o patente y muestra su resumen en el área de
+     * resultados. Si no existe, lo informa.
+     */
+    private void buscar() {
+        String texto = txtBusqueda.getText().trim();
+        if (texto.isEmpty()) {
+            mostrarError("Ingresa un RUT o una patente para buscar.");
+            return;
+        }
+
+        RecursoAgencia recurso = gestor.buscarPorIdentificador(texto);
+        if (recurso == null) {
+            areaResultados.setText("No se encontró ningún registro con el identificador '" + texto + "'.");
+        } else {
+            areaResultados.setText("Resultado de la búsqueda:\n" + recurso.mostrarResumen());
+        }
+    }
+
+    /** Muestra en el área de resultados solo las entidades del tipo elegido en la lista. */
+    private void filtrar() {
+        String tipo = (String) cmbTipo.getSelectedItem();
+        List<Registrable> filtradas = gestor.filtrarPorTipo(tipo);
+        if (filtradas.isEmpty()) {
+            areaResultados.setText("No hay entidades de tipo '" + tipo + "'.");
+        } else {
+            areaResultados.setText(gestor.generarListadoResumenes(filtradas));
         }
     }
 
